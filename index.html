@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Sistema de pilares — Growth4U</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f1ecdf; --card:#faf6ec; --ink:#1a2740; --ink-deep:#11203a;
+    --orange:#df5524; --gold:#f3c33f; --green:#1f7a52; --red:#c64a28;
+    --mint:#cfe9da; --blue:#cfe2f3; --yellow:#f8e7b0;
+    --edge:#16213a; --muted:#5d6677;
+    --disp:"Anton",Impact,sans-serif; --serif:"Fraunces",Georgia,serif;
+    --sans:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(26,39,64,.10) 1.1px,transparent 1.1px);
+    background-size:21px 21px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  p{margin:.55em 0}
+  b{font-weight:700}
+
+  .ey{font-family:var(--disp);color:var(--orange);font-size:1.05rem;letter-spacing:.04em}
+  .title{font-family:var(--disp);text-transform:uppercase;color:var(--ink);
+    font-size:clamp(1.9rem,5vw,3.1rem);line-height:.96;letter-spacing:.01em;
+    text-shadow:3px 3px 0 var(--orange);margin:.05em 0 .12em}
+  .sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.05rem;margin:0 0 24px}
+  .divider{display:flex;align-items:center;gap:14px;margin:50px 0}
+  .divider:before,.divider:after{content:"";height:2px;background:var(--edge);flex:1;opacity:.85}
+  .divider span{color:var(--orange);letter-spacing:.35em;font-size:.7rem}
+
+  .box{background:var(--card);border:2px solid var(--edge);border-radius:10px;
+    box-shadow:6px 6px 0 var(--edge);padding:22px 24px}
+  .box.mint{background:var(--mint)} .box.gold{background:var(--gold)}
+  .lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:500}
+  .tag{font-family:var(--mono);background:var(--ink);color:#fff;text-transform:uppercase;
+    font-size:.68rem;letter-spacing:.12em;padding:6px 11px;border-radius:5px;border:2px solid var(--edge);box-shadow:2px 2px 0 var(--edge)}
+
+  nav{position:sticky;top:0;z-index:60;background:rgba(241,236,223,.9);backdrop-filter:blur(8px);border-bottom:2px solid var(--edge)}
+  nav .wrap{display:flex;align-items:center;gap:16px;height:56px}
+  .brand{font-family:var(--disp);font-size:1.5rem;letter-spacing:.02em;margin-right:auto;text-transform:uppercase}
+  .brand b{color:var(--orange)}
+  nav a{font-size:.8rem;color:var(--muted);text-decoration:none;font-weight:600;padding:5px 2px;border-bottom:2px solid transparent}
+  nav a:hover,nav a.on{color:var(--ink);border-color:var(--orange)}
+  .navlinks{display:flex;gap:15px}
+  @media(max-width:820px){.navlinks{display:none}}
+
+  .hero{padding:60px 0 26px}
+  .hero .htitle{font-family:var(--disp);text-transform:uppercase;color:var(--ink);
+    font-size:clamp(2.6rem,8vw,5rem);line-height:.92;text-shadow:4px 4px 0 var(--orange);margin:.05em 0}
+  .hero .sub{font-size:1.15rem;margin-bottom:24px}
+  .core{font-family:var(--disp);text-transform:uppercase;color:var(--ink);font-size:clamp(1.3rem,3.2vw,2rem);line-height:1.08;letter-spacing:.01em}
+  .core .hl{color:var(--orange)}
+  .enemy{margin-top:14px;font-size:1rem;color:var(--ink)}
+  .enemy b{background:var(--gold);padding:1px 5px;border:1.5px solid var(--edge)}
+
+  section{padding:14px 0}
+  .lead{color:var(--ink);max-width:62ch;font-size:1.02rem}
+
+  /* chain */
+  .chain{margin-top:26px}
+  .cnode{display:flex;align-items:center;gap:18px;background:var(--card);border:2px solid var(--edge);
+    border-radius:10px;box-shadow:5px 5px 0 var(--edge);padding:14px 20px}
+  .cnum{font-family:var(--disp);background:var(--gold);color:var(--edge);border:2px solid var(--edge);
+    box-shadow:3px 3px 0 var(--edge);width:52px;height:52px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+  .cnode h3{font-family:var(--disp);text-transform:uppercase;font-size:1.4rem;margin:0;letter-spacing:.01em}
+  .cnode .ct{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  .conn{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.92rem;padding:10px 0 10px 26px;font-style:italic;font-family:var(--serif)}
+  .conn:before{content:"↓";font-family:var(--sans);color:var(--orange);font-size:1.3rem;font-style:normal}
+  .loop{margin-top:14px;display:flex;align-items:center;gap:14px;background:var(--mint);border:2px solid var(--edge);border-radius:10px;box-shadow:5px 5px 0 var(--edge);padding:14px 20px}
+  .loop .lp{font-family:var(--disp);color:var(--orange);font-size:1.8rem}
+  .summary{margin-top:24px}
+  .clarif{margin-top:16px;font-size:.96rem}
+
+  /* pillars */
+  .pillar{position:relative;margin-top:30px;padding-top:26px}
+  .pbadge{position:absolute;top:-14px;right:18px;font-family:var(--disp);background:var(--gold);color:var(--edge);
+    border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);border-radius:8px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;z-index:2}
+  .pname{font-family:var(--disp);text-transform:uppercase;font-size:1.7rem;letter-spacing:.01em;margin:0;padding-right:50px}
+  .pname small{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--orange);text-transform:none;letter-spacing:0}
+  .pdef{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.96rem;margin:6px 0 4px}
+  .belief{font-size:1.05rem;color:var(--ink);margin:10px 0 18px}
+  .belief b{color:var(--ink)}
+  .pgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
+  @media(max-width:720px){.pgrid{grid-template-columns:1fr}}
+  .do ul{list-style:none;margin:8px 0 0;padding:0}
+  .do li{position:relative;padding-left:22px;margin:9px 0;font-size:.92rem}
+  .do li:before{content:"✦";position:absolute;left:0;top:0;color:var(--orange);font-size:.8rem}
+  .nonentra{margin-top:14px;font-size:.86rem;color:var(--ink);background:rgba(198,74,40,.08);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 6px 6px 0}
+  .proof{border:2px solid var(--edge);background:var(--blue);border-radius:8px;padding:11px 13px;font-size:.89rem;margin:8px 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .chip{font-size:.76rem;background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:4px 11px;font-weight:500}
+
+  .cross{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+  @media(max-width:720px){.cross{grid-template-columns:1fr}}
+  .cross .box{box-shadow:4px 4px 0 var(--edge);padding:16px 18px}
+  .cross h4{font-family:var(--disp);text-transform:uppercase;font-size:1.05rem;margin:.1em 0 .3em;letter-spacing:.01em}
+  .cross p{font-size:.88rem;color:var(--muted);margin:0}
+
+  .trig .box{margin-top:8px}
+  .trig ul{margin:6px 0 0;padding-left:20px}
+  .trig li{margin:7px 0;font-size:.95rem}
+  .trig .reg{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--green);font-size:.93rem}
+
+  .pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+  @media(max-width:720px){.pieces{grid-template-columns:1fr 1fr}}
+  .piece{background:var(--card);border:2px solid var(--edge);border-radius:9px;box-shadow:4px 4px 0 var(--edge);padding:14px}
+  .piece b{font-family:var(--disp);text-transform:uppercase;font-size:1rem;letter-spacing:.01em}
+  .piece span{display:block;font-size:.82rem;color:var(--muted);margin-top:5px}
+
+  .chan{margin-top:18px}
+  .chan .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .chan h3{font-family:var(--disp);text-transform:uppercase;font-size:1.2rem;margin:0;letter-spacing:.01em}
+  .chan ul{margin:8px 0 0;padding-left:20px}
+  .chan li{margin:5px 0;font-size:.93rem}
+  .forwhat{margin-top:10px;font-family:var(--serif);font-style:italic;color:var(--green);font-size:.92rem}
+
+  .rule{display:flex;gap:18px;align-items:flex-start;margin-top:16px}
+  .rnum{font-family:var(--disp);background:var(--orange);color:#fff;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);width:46px;height:46px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+  .rule .rt{font-family:var(--disp);text-transform:uppercase;font-size:1.12rem;letter-spacing:.01em;display:block;margin-top:4px}
+  .rule p{margin:.25em 0 0;color:var(--ink);font-size:.95rem}
+  .checklist{margin-top:22px;background:var(--yellow);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--edge);border-radius:10px;padding:16px 20px;font-size:.95rem}
+  .checklist b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.01em;font-size:1rem;display:block;margin-bottom:4px}
+
+  .icpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  @media(max-width:720px){.icpgrid{grid-template-columns:1fr}}
+  .icp .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  .icp.dark{background:var(--ink);color:#fff}
+  .icp.dark .k{color:var(--gold)}
+  .icp p{margin:.45em 0 0;font-size:.95rem}
+
+  footer{background:var(--ink);color:#a9b6c8;margin-top:50px;padding:34px 0;text-align:center;border-top:2px solid var(--edge)}
+  footer b{font-family:var(--disp);color:#fff;letter-spacing:.02em;font-size:1.2rem}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:.55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">GROWTH<b>4U</b></span>
+    <div class="navlinks">
+      <a href="#nucleo">Núcleo</a><a href="#cadena">Cadena</a><a href="#pilares">Pilares</a>
+      <a href="#disparadores">Disparadores</a><a href="#canales">Canales</a><a href="#reglas">Reglas</a><a href="#icp">ICP</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="nucleo">
+  <div class="wrap">
+    <span class="ey">Documento maestro</span>
+    <h1 class="htitle">Sistema de pilares</h1>
+    <p class="sub">Cómo contamos lo que hacemos: el mismo sistema para web, ventas, blog y redes.</p>
+    <div class="box gold reveal">
+      <span class="lbl" style="color:var(--edge)">Nuestra idea madre</span>
+      <p class="core">Más clientes, con un CAC que baja — con un motor de crecimiento que es <span class="hl">tuyo</span>: confianza, sistema e IA.</p>
+    </div>
+    <p class="enemy">El motor es del cliente (se lo queda), genera confianza, funciona como sistema y lo ejecuta la IA. Para nosotros el enemigo no son los anuncios: es <b>crecer sin activo propio</b> — alquilar atención que no se queda y un CAC que solo sube.</p>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"><span>◆ ◆ ◆</span></div></div>
+
+<section id="cadena">
+  <div class="wrap">
+    <span class="ey">01</span>
+    <h2 class="title">La cadena</h2>
+    <p class="sub">Nuestros 4 pilares van en orden — y al final, la rueda vuelve a empezar más barata.</p>
+
+    <div class="chain reveal">
+      <div class="cnode"><div class="cnum">1</div><div><div class="ct">El diagnóstico</div><h3>Medir la verdad</h3></div></div>
+      <div class="conn">Con la verdad sabemos dónde construir la confianza.</div>
+      <div class="cnode"><div class="cnum">2</div><div><div class="ct">El activo</div><h3>La confianza</h3></div></div>
+      <div class="conn">Para generar esa confianza de forma repetible hace falta un sistema.</div>
+      <div class="cnode"><div class="cnum">3</div><div><div class="ct">La máquina</div><h3>El sistema</h3></div></div>
+      <div class="conn">Montarlo y operarlo a mano sería caro y lento.</div>
+      <div class="cnode"><div class="cnum">4</div><div><div class="ct">La ejecución</div><h3>IA</h3></div></div>
+      <div class="loop"><span class="lp">↺</span><div><b>El cliente compra → deja reseñas + UGC → vuelve al pilar 1 y 2.</b> La rueda gira otra vez, y cada vuelta sale más barata.</div></div>
+    </div>
+
+    <div class="box mint summary reveal">Medimos la verdad → con ella sabemos dónde construir confianza → el <b>sistema</b> la genera de forma repetible → la <b>IA</b> lo ejecuta a escala → el cliente compra, deja reseñas, y la rueda vuelve a empezar más barata.</div>
+    <p class="clarif reveal"><b>El Trust Engine es nuestro motor entero</b> — confianza + sistema + IA girando en bucle. No es un pilar suelto: el pilar 2 (la confianza) es el activo, y el 3 (el sistema) es la máquina que lo construye.</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span>◆ ◆ ◆</span></div></div>
+
+<section id="pilares">
+  <div class="wrap">
+    <span class="ey">02</span>
+    <h2 class="title">Los 4 pilares</h2>
+    <p class="sub">Cuatro caras por pilar: lo que creemos (ventas), lo que hacemos (web), la prueba (todo) y los ángulos (blog y redes).</p>
+
+    <!-- P1 -->
+    <article class="pillar reveal"><div class="box">
+      <span class="pbadge">1</span>
+      <h3 class="pname">Medir la verdad</h3>
+      <p class="pdef">Qué es: ver qué trae clientes de verdad — el diagnóstico, antes de construir nada.</p>
+      <p class="belief"><b>Lo que creemos:</b> tu medición miente; el CAC real vive en el 80% del journey que no mides.</p>
+      <div class="pgrid">
+        <div class="do"><span class="lbl">Lo que hacemos</span>
+          <ul>
+            <li>Tracking e implementación: eventos, píxeles, GTM (server-side cuando hace falta)</li>
+            <li>Atribución full-funnel real: anuncio → web → landing → CRM → pago</li>
+            <li>North Star + KPIs por canal (CAC, payback, LTV, activación)</li>
+            <li>Dashboards en vivo, no documentos estáticos</li>
+            <li>Incrementality (holdout tests), no solo correlación</li>
+            <li>Definición del “activation trigger”: qué acción prueba que un usuario vale</li>
+            <li>Medición de AEO/GEO (si la IA te cita)</li>
+          </ul>
+          <div class="nonentra"><b>Qué NO entra:</b> construir la confianza (P2) ni montar el sistema (P3). Aquí solo medimos.</div>
+        </div>
+        <div>
+          <span class="lbl">La prueba</span>
+          <div class="proof">Bit2Me gastaba 250K€/mes en ads sin saber qué funcionaba de verdad. Lydia dependía un 96% del tráfico de marca y lo llamaban “el paid funciona”.</div>
+          <span class="lbl">Ángulos</span>
+          <div class="chips">
+            <span class="chip">“Tu CPA es mentira”</span><span class="chip">cortas el orgánico y se cae el paid</span><span class="chip">vanity vs revenue</span><span class="chip">elegir tu North Star</span><span class="chip">atribución del anuncio al pago</span><span class="chip">¿paid o estacionalidad? (incrementality)</span><span class="chip">250K€/mes sin saber qué funciona</span><span class="chip">atribución en ciclo largo y B2B</span>
+          </div>
+        </div>
+      </div>
+    </div></article>
+
+    <!-- P2 -->
+    <article class="pillar reveal"><div class="box">
+      <span class="pbadge">2</span>
+      <h3 class="pname">La confianza</h3>
+      <p class="pdef">Qué es: lo que encuentran cuando te investigan — las señales de confianza hacia fuera.</p>
+      <p class="belief"><b>Lo que creemos:</b> lo que encuentran cuando te investigan decide la venta, no tu anuncio.</p>
+      <div class="pgrid">
+        <div class="do"><span class="lbl">Lo que hacemos</span>
+          <ul>
+            <li>SEO + AEO/GEO: que te encuentren en Google y en las IAs al buscar tu categoría o “¿es X seguro?”, “X vs competidor”</li>
+            <li>Contenido propio: blog, programmatic SEO, comparativas</li>
+            <li>Reseñas y prueba social: sistema NPS (promotores → reseña pública; detractores → soporte), Trustpilot/G2, casos B2B</li>
+            <li>Creators y medios (borrowed trust): influencers verificados (financiero vía Influentia), afiliados, PR</li>
+            <li>Comunidad y foros: presencia value-first en Reddit, Discord, foros de nicho</li>
+            <li>Google Search Ads: captar a quien ya te busca</li>
+            <li>SERP audit + Schema markup (estrellas y FAQs en Google)</li>
+          </ul>
+          <div class="nonentra"><b>Qué NO entra:</b> cómo esas piezas se conectan y convierten → eso es el Pilar 3.</div>
+        </div>
+        <div>
+          <span class="lbl">La prueba</span>
+          <div class="proof">Criptan: +160% en depósitos y de 70 a más de 300 reseñas — sin tocar el budget de ads.</div>
+          <span class="lbl">Ángulos</span>
+          <div class="chips">
+            <span class="chip">“te googleo en directo: ¿qué encuentra?”</span><span class="chip">el recorrido con vs sin confianza</span><span class="chip">el paid sin reputación quema</span><span class="chip">de “timo” a 300+ reseñas (Criptan)</span><span class="chip">¿apareces cuando preguntan a ChatGPT? (AEO)</span><span class="chip">reseñas que filtran (NPS)</span><span class="chip">borrowed trust: creador &gt; anuncio</span><span class="chip">las 3 cosas que buscan antes de pagarte</span>
+          </div>
+        </div>
+      </div>
+    </div></article>
+
+    <!-- P3 -->
+    <article class="pillar reveal"><div class="box">
+      <span class="pbadge">3</span>
+      <h3 class="pname">El sistema</h3>
+      <p class="pdef">Qué es: cómo todas las piezas se conectan en una máquina que convierte y compone — la arquitectura, no las piezas sueltas.</p>
+      <p class="belief"><b>Lo que creemos:</b> campañas mueren, sistemas componen. Te estancas porque tienes tácticas, no máquina.</p>
+      <div class="pgrid">
+        <div class="do"><span class="lbl">Lo que hacemos</span>
+          <ul>
+            <li>100x Niche y posicionamiento: el cimiento sobre el que montamos todo</li>
+            <li>El funnel completo conectado: descubrimiento → confianza → conversión, sin agujeros (TOFU→BOFU)</li>
+            <li>Canales de demanda hacia la máquina: outbound + paid social (UGC)</li>
+            <li>Diseño de oferta: mensajes, incentivos, garantías</li>
+            <li>Web y landings (vía Alarife) + CRO / A-B testing</li>
+            <li>Conversión y cierre: funnel completion B2B (CRM/GoHighLevel/booking) o B2C (onboarding/activación)</li>
+            <li>Activación y retención (happy path): que el cliente se quede</li>
+          </ul>
+          <div class="nonentra"><b>Qué NO entra:</b> construir las señales de confianza (SEO, reseñas, creators, contenido) → eso es el Pilar 2.</div>
+        </div>
+        <div>
+          <span class="lbl">La prueba</span>
+          <div class="proof">Bnext: de 0 a 400K usuarios, con un CAC de 50€ a 12,4€ — ganándole a un gigante sin su presupuesto.</div>
+          <span class="lbl">Ángulos</span>
+          <div class="chips">
+            <span class="chip">0-100K intuición, de ahí sistema</span><span class="chip">una agencia de un canal te quema</span><span class="chip">el fundador cuello de botella</span><span class="chip">campañas mueren, sistemas componen</span><span class="chip">100x Niche: tu hueco</span><span class="chip">Bnext vs N26</span><span class="chip">tu funnel tiene agujeros</span><span class="chip">activación y retención (happy path)</span>
+          </div>
+        </div>
+      </div>
+    </div></article>
+
+    <!-- P4 -->
+    <article class="pillar reveal"><div class="box">
+      <span class="pbadge">4</span>
+      <h3 class="pname">IA</h3>
+      <p class="pdef">Qué es: cómo ejecutamos todo lo anterior a escala y barato — nuestra fuerza de trabajo, no un tema más.</p>
+      <p class="belief"><b>Lo que creemos:</b> la calidad sale del contexto (AI brain), no del modelo. Un departamento entero por una fracción.</p>
+      <div class="pgrid">
+        <div class="do"><span class="lbl">Lo que hacemos</span>
+          <ul>
+            <li>Sancho (9 agentes) ejecutando a escala, con expertos dirigiendo y revisando</li>
+            <li>G4U Brain: el contexto del cliente que hace que el output no sea genérico</li>
+            <li>AAO y signal-based outreach</li>
+            <li>Automatización de lo repetible</li>
+          </ul>
+          <div class="nonentra"><b>Qué NO entra:</b> la estrategia, el criterio y la relación con el cliente — eso es humano. La IA ejecuta, no decide.</div>
+        </div>
+        <div>
+          <span class="lbl">La prueba</span>
+          <div class="proof">5 personas operando como 20.</div>
+          <span class="lbl">Ángulos</span>
+          <div class="chips">
+            <span class="chip">“la consultas, no la usas”: +10% vs 10x</span><span class="chip">build in public: 20 siendo 5</span><span class="chip">la IA sustituye al que no la usa</span><span class="chip">el activo es el contexto, no el modelo</span><span class="chip">los 9 agentes por dentro</span><span class="chip">lo que NO automatizamos</span><span class="chip">signal-based vs spam</span><span class="chip">cada mes sin AI brain regalas ventaja</span>
+          </div>
+        </div>
+      </div>
+    </div></article>
+
+    <span class="lbl" style="display:block;margin-top:30px">Cruza todos los pilares (no son pilares)</span>
+    <p class="lead" style="margin:6px 0 14px">Para nosotros un pilar es un tema. Esto no: son cosas que metemos dentro de cualquiera de los 4.</p>
+    <div class="cross">
+      <div class="box"><h4>Tono</h4><p>Contamos las cosas como quien ha estado dentro y tiene experiencia: directo, con cifras, sin humo. Da autoridad — y se aplica hablemos de lo que hablemos.</p></div>
+      <div class="box"><h4>20% humano</h4><p>En cada explicación, una o dos de: opinión, anécdota o errores. Lo personal nos humaniza y hace que conecten con nosotros.</p></div>
+      <div class="box"><h4>Formatos</h4><p>Caso de éxito · build in public · carrusel · infografía · noticia · vídeo corto · comentarios · lead magnet.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span>◆ ◆ ◆</span></div></div>
+
+<section id="disparadores" class="trig">
+  <div class="wrap">
+    <span class="ey">03</span>
+    <h2 class="title">De dónde sale cada pieza</h2>
+    <p class="sub">No inventamos de cero. Cada pieza nace de algo que ya nos pasa.</p>
+    <div class="box reveal">
+      <ul>
+        <li>Una <b>objeción de ventas</b> que se repite → un post que la pre-responde.</li>
+        <li>Un <b>resultado de cliente</b> (un número nuevo) → un caso.</li>
+        <li>Una <b>noticia o lanzamiento del sector</b> → un análisis (estrategia, no persona).</li>
+        <li>Un <b>error o decisión interna</b> → build in public.</li>
+        <li>Una <b>pregunta que nos hacen mucho</b> → un artículo o un vídeo.</li>
+        <li>Algo que <b>descubrimos montando Sancho</b> → build in public técnico.</li>
+      </ul>
+      <p class="reg">Si una pieza no nace de uno de estos, probablemente no la necesitamos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span>◆ ◆ ◆</span></div></div>
+
+<section id="canales">
+  <div class="wrap">
+    <span class="ey">04</span>
+    <h2 class="title">Cómo lo usamos en cada canal</h2>
+    <p class="sub">La misma historia en todos lados. Solo cambia cuánto profundizamos y en qué orden.</p>
+
+    <span class="lbl">Las piezas que cogemos del sistema</span>
+    <div class="pieces reveal">
+      <div class="piece"><b>El núcleo</b><span>Nuestra frase madre. La idea de la que cuelga todo.</span></div>
+      <div class="piece"><b>Los 4 pilares</b><span>Medir la verdad · Confianza · Sistema · IA.</span></div>
+      <div class="piece"><b>Los ángulos</b><span>Las ideas concretas dentro de cada pilar.</span></div>
+      <div class="piece"><b>La prueba</b><span>Nuestros casos con cifras (Bnext, Criptan…).</span></div>
+    </div>
+
+    <div class="chan reveal"><div class="box">
+      <div class="top"><span class="tag">Web</span><h3>Home / landing</h3></div>
+      <ul>
+        <li><b>Arriba del todo (hero):</b> ponemos el núcleo + un botón (“habla con nosotros” / “diagnóstico gratis”).</li>
+        <li><b>Debajo:</b> una sección por pilar. Cada una: titular en versión beneficio + 2-3 líneas de “lo que hacemos” + su caso.</li>
+        <li><b>Prueba:</b> logos + cifras. <b>Cierre:</b> llamada a la acción.</li>
+      </ul>
+      <div class="forwhat">Para qué: que en 30 segundos entienda qué conseguimos; si baja, ve el cómo y por qué fiarse.</div>
+    </div></div>
+
+    <div class="chan reveal"><div class="box">
+      <div class="top"><span class="tag">Ventas</span><h3>Deck comercial</h3></div>
+      <ul>
+        <li><b>Primera slide:</b> el núcleo (la promesa).</li>
+        <li><b>Un bloque por pilar, en orden de venta:</b> 1) el problema (P1) → 2) la solución (P2, confianza) → 3) el sistema que la genera (P3) → 4) cómo lo hacemos asequible (P4, IA).</li>
+        <li><b>Cierre:</b> prueba (casos) + oferta (Marketing Brain → builds).</li>
+      </ul>
+      <div class="forwhat">Para qué: que llegue a la llamada medio convencido.</div>
+    </div></div>
+
+    <div class="chan reveal"><div class="box">
+      <div class="top"><span class="tag">Blog / SEO</span><h3>Artículos y comparativas</h3></div>
+      <ul>
+        <li><b>Cada pilar = una categoría</b> del blog (4 categorías).</li>
+        <li><b>Cada ángulo = uno o varios artículos.</b> Ej.: “tu CPA es mentira” → un artículo.</li>
+        <li><b>Las comparativas</b> (“X vs competidor”, “¿es X seguro?”) captan búsquedas de intención y nos posicionan.</li>
+      </ul>
+      <div class="forwhat">Para qué: construir autoridad y que nos encuentren solos en Google.</div>
+    </div></div>
+
+    <div class="chan reveal"><div class="box">
+      <div class="top"><span class="tag">Redes</span><h3>Social media</h3></div>
+      <ul>
+        <li><b>Cada pilar = un tema recurrente</b> del que vamos publicando.</li>
+        <li><b>Cada ángulo = una idea de post</b> (o varias).</li>
+        <li><b>Reparto:</b> ~80% sobre los 4 pilares · ~20% humano. Formatos: cualquiera de los 8.</li>
+      </ul>
+      <div class="forwhat">Para qué: que nos conozcan, nos sigan y nos escriban.</div>
+    </div></div>
+
+    <div class="chan reveal"><div class="box">
+      <div class="top"><span class="tag">Outbound / Ads</span><h3>Mensajes en frío y anuncios</h3></div>
+      <ul>
+        <li><b>El gancho</b> = el núcleo, o el dolor del pilar que más le toque a ese lead (normalmente P1 o P2, el contrarian a los ads).</li>
+        <li><b>Lleva a una landing</b> que sigue la historia (la del pilar correspondiente).</li>
+      </ul>
+      <div class="forwhat">Para qué: enganchar rápido y continuar la narrativa, no cerrar de golpe.</div>
+    </div></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span>◆ ◆ ◆</span></div></div>
+
+<section id="reglas">
+  <div class="wrap">
+    <span class="ey">05</span>
+    <h2 class="title">Nuestras reglas</h2>
+    <p class="sub">No negociables, en cualquier canal.</p>
+    <div class="box reveal">
+      <div class="rule"><span class="rnum">1</span><div><span class="rt">Resultados primero, lenguaje de fundador</span><p>Si no lo entiende un no-técnico, lo reescribimos.</p></div></div>
+      <div class="rule"><span class="rnum">2</span><div><span class="rt">El porqué antes que el cómo</span><p>Enseñamos el cómo solo lo justo para generar curiosidad — no para que la competencia lo copie.</p></div></div>
+      <div class="rule"><span class="rnum">3</span><div><span class="rt">Una idea por pieza</span><p>No apilamos conceptos.</p></div></div>
+      <div class="rule"><span class="rnum">4</span><div><span class="rt">Diferencial, no genérico</span><p>No decimos “te hago crecer” — decimos <b>cuánto</b> crecimos y <b>por qué</b> fuimos capaces.</p></div></div>
+      <div class="rule"><span class="rnum">5</span><div><span class="rt">Claro a quién le hablamos</span><p>Cada pieza sabe a qué ICP va.</p></div></div>
+    </div>
+    <div class="checklist reveal"><b>Checklist antes de publicar</b>¿a qué pilar va? · ¿qué formato? · ¿qué prueba usa? · ¿tiene tono de operator? · ¿una sola idea?</div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span>◆ ◆ ◆</span></div></div>
+
+<section id="icp">
+  <div class="wrap">
+    <span class="ey">06</span>
+    <h2 class="title">A quién le hablamos</h2>
+    <p class="sub">Vamos a todos, pero con un ancla clara.</p>
+    <div class="icpgrid">
+      <div class="box icp"><span class="k">Vamos a</span><p>Todos: empresas en general y también <b>agencias</b>.</p></div>
+      <div class="box icp dark"><span class="k">El ancla</span><p>Donde tenemos más experiencia y proof: <b>fintech y tech</b>. Ahí pegamos más fuerte.</p></div>
+      <div class="box icp"><span class="k">El que mejor encaja</span><p>Una empresa que ya factura y que <b>probó ads sin que le funcionara</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><b>GROWTH4U</b><p>Sistema de pilares · documento maestro · interno</p></div></footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const links=[...document.querySelectorAll('nav a')],map=links.map(l=>document.querySelector(l.getAttribute('href')));
+  const so=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const i=map.indexOf(e.target);links.forEach(l=>l.classList.remove('on'));if(i>-1)links[i].classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+  map.forEach(s=>s&&so.observe(s));
+</script>
+</body>
+</html>
